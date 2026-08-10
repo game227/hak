@@ -14,14 +14,7 @@ Shahar ekologiyasi va buyumlar almashinuvi ekotizimi — Toshkent uchun ekologik
 - **Bildirishnomalar** — so'rovlar va almashish
 - **Admin Dashboard** — statistika
 
-## Texnologiyalar
-
-- Python, Django, SQLite/PostgreSQL
-- Bootstrap 5, Django Templates
-- Leaflet (OpenStreetMap)
-- Pillow
-
-## O'rnatish
+## Lokal ishga tushirish
 
 ```bash
 cd hak
@@ -44,18 +37,19 @@ Brauzerda: http://127.0.0.1:8000
 | bobur | demo123 | User |
 | dilnoza | demo123 | User |
 
-## PostgreSQL
+## Render serverga joylash
 
-`.env` fayl yarating:
+1. [render.com](https://render.com) ga kiring va GitHub bilan ulaning
+2. **New → Blueprint** ni tanlang
+3. Repository: `game227/hak` ni tanlang
+4. `render.yaml` avtomatik o'qiladi — **Apply** bosing
+5. Deploy tugagach, sayt `https://hak.onrender.com` kabi manzilda ochiladi
 
-```
-DB_ENGINE=postgresql
-DB_NAME=eco_tashkent
-DB_USER=postgres
-DB_PASSWORD=yourpassword
-DB_HOST=localhost
-DB_PORT=5432
-```
+Yoki qo'lda:
+- **Web Service** yarating, repo `game227/hak`
+- **Build Command:** `./build.sh`
+- **Start Command:** `gunicorn config.wsgi:application`
+- **PostgreSQL** database qo'shing va `DATABASE_URL` ni ulang
 
 ## Hackathon demo flow
 
