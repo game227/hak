@@ -1,9 +1,3 @@
-databases:
-  - name: hak-db
-    plan: free
-    databaseName: hak
-    user: hak
-
 services:
   - type: web
     name: hak
@@ -19,8 +13,6 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: hak-db
-          property: connectionString
+        sync: false
       - key: WEB_CONCURRENCY
         value: "2"

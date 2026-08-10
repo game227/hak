@@ -43,13 +43,23 @@ Brauzerda: http://127.0.0.1:8000
 2. **New → Blueprint** ni tanlang
 3. Repository: `game227/hak` ni tanlang
 4. `render.yaml` avtomatik o'qiladi — **Apply** bosing
-5. Deploy tugagach, sayt `https://hak.onrender.com` kabi manzilda ochiladi
+5. Render `DATABASE_URL` ni so'raydi:
+   - mavjud PostgreSQL database bo'lsa o'shani ulang
+   - yoki pullik plan orqali yangi DB yarating
+6. Deploy tugagach, sayt `https://hak.onrender.com` kabi manzilda ochiladi
 
 Yoki qo'lda:
 - **Web Service** yarating, repo `game227/hak`
 - **Build Command:** `./build.sh`
 - **Start Command:** `gunicorn config.wsgi:application`
-- **PostgreSQL** database qo'shing va `DATABASE_URL` ni ulang
+- **PostgreSQL** database qo'shing yoki mavjudini ulang, `DATABASE_URL` ni kiriting
+
+### Render Free Plan xatosi
+
+`cannot have more than one active free tier database` chiqsa:
+- Render akkauntda allaqachon 1 ta free DB bor
+- Yangi DB yaratmang, mavjud DB ni ulang
+- Yoki eski free DB ni o'chirib qayta yarating
 
 ## Hackathon demo flow
 
