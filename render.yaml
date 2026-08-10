@@ -12,7 +12,5 @@ services:
         value: "False"
       - key: SECRET_KEY
         generateValue: true
-      - key: DATABASE_URL
-        sync: false
       - key: WEB_CONCURRENCY
         value: "2"

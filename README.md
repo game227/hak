@@ -39,27 +39,25 @@ Brauzerda: http://127.0.0.1:8000
 
 ## Render serverga joylash
 
-1. [render.com](https://render.com) ga kiring va GitHub bilan ulaning
-2. **New → Blueprint** ni tanlang
-3. Repository: `game227/hak` ni tanlang
-4. `render.yaml` avtomatik o'qiladi — **Apply** bosing
-5. Render `DATABASE_URL` ni so'raydi:
-   - mavjud PostgreSQL database bo'lsa o'shani ulang
-   - yoki pullik plan orqali yangi DB yarating
-6. Deploy tugagach, sayt `https://hak.onrender.com` kabi manzilda ochiladi
+**Free plan:** PostgreSQL kerak emas — SQLite ishlatiladi (har deployda demo ma'lumotlar qayta yuklanadi).
 
-Yoki qo'lda:
-- **Web Service** yarating, repo `game227/hak`
-- **Build Command:** `./build.sh`
-- **Start Command:** `gunicorn config.wsgi:application`
-- **PostgreSQL** database qo'shing yoki mavjudini ulang, `DATABASE_URL` ni kiriting
+### Variant 1: Blueprint (eng oson)
+1. [render.com](https://render.com) → **New → Blueprint**
+2. Repo: `game227/hak` → **Apply**
+3. Faqat **Web Service** yaratiladi — DB so'ralmaydi
+4. Deploy tugagach: `https://hak.onrender.com`
 
-### Render Free Plan xatosi
+### Variant 2: API orqali (men siz uchun)
+Render API key bering, men deploy qilaman:
+1. [dashboard.render.com](https://dashboard.render.com) → Account Settings → **API Keys** → Create
+2. Keyni yuboring yoki terminalda: `export RENDER_API_KEY='rnd_...'`
+3. Men `scripts/render_deploy.sh` ni ishga tushiraman
 
-`cannot have more than one active free tier database` chiqsa:
-- Render akkauntda allaqachon 1 ta free DB bor
-- Yangi DB yaratmang, mavjud DB ni ulang
-- Yoki eski free DB ni o'chirib qayta yarating
+```bash
+chmod +x scripts/render_deploy.sh
+export RENDER_API_KEY='rnd_...'
+./scripts/render_deploy.sh
+```
 
 ## Hackathon demo flow
 
