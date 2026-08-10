@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Xayriya{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">💚 Bir buyum — bir imkoniyat</h2>
+        <p class="text-secondary">Ehtiyojmandlarga yordam bering — xayriya buyumlarini toping</p>
+    </div>
+    <div class="row g-4">
+        {% for item in items %}
+            <div class="col-sm-6 col-lg-3">{% include 'items/_card.html' with item=item %}</div>
+        {% empty %}
+            <div class="col-12 text-center text-secondary py-5">Hozircha xayriya buyumlari yo'q.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

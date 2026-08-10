@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container text-center fade-in-up">
+        <div class="hero-badge">
+            <i class="bi bi-heart-fill"></i> Toshkent ekologik hamjamiyati
+        </div>
+        <h1 class="mb-3">Keraksiz buyum —<br>boshqa inson uchun imkoniyat</h1>
+        <p class="hero-subtitle">
+            Buyumlarni qayta ishlating, bepul almashing yoki xayriya qiling.
+            Birgalikda Toshkentni yashilroq qilamiz 🌿
+        </p>
+        <div class="hero-cta d-flex gap-3 justify-content-center flex-wrap mb-2">
+            <a href="{% url 'items:list' %}" class="btn btn-light btn-lg">
+                <i class="bi bi-search me-1"></i> Buyum topish
+            </a>
+            <a href="{% url 'items:create' %}" class="btn btn-hero-outline btn-lg">
+                <i class="bi bi-plus-circle me-1"></i> Buyum berish
+            </a>
+        </div>
+
+        <form action="{% url 'items:list' %}" method="get" class="hero-search d-flex gap-2">
+            <input type="text" name="q" class="form-control flex-grow-1" placeholder="Telefon, kitob, stol, noutbuk...">
+            <button type="submit" class="btn btn-eco px-4">
+                <i class="bi bi-search"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<div class="container page-section">
+    <!-- 3 yo'nalish -->
+    <div class="row g-4 mb-5 fade-in-up">
+        <div class="col-md-4">
+            <a href="{% url 'items:list' %}?item_type=free" class="text-decoration-none">
+                <div class="direction-card">
+                    <div class="direction-icon-wrap"><i class="bi bi-recycle"></i></div>
+                    <h5>ECO — Qayta foydalanish</h5>
+                    <p class="text-secondary mb-0 small">Keraksiz buyumlarni chiqindiga emas, yangi egasiga yetkazing</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'items:exchange_list' %}" class="text-decoration-none">
+                <div class="direction-card">
+                    <div class="direction-icon-wrap"><i class="bi bi-arrow-left-right"></i></div>
+                    <h5>SOCIAL — Almashish</h5>
+                    <p class="text-secondary mb-0 small">Buyumga buyum — pulsiz barter tizimi</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{% url 'recycling:map' %}" class="text-decoration-none">
+                <div class="direction-card">
+                    <div class="direction-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+                    <h5>MAP — Recycling</h5>
+                    <p class="text-secondary mb-0 small">Yaqin qayta ishlash punktlarini xaritadan toping</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistika -->
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+                <div class="number">{{ stats.total_items }}</div>
+                <div class="label">Buyumlar</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="number">{{ stats.exchanges }}</div>
+                <div class="label">Almashuvlar</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-heart"></i></div>
+                <div class="number">{{ stats.donations }}</div>
+                <div class="label">Xayriyalar</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                <div class="number">{{ stats.reused }}</div>
+                <div class="label">Qayta foydalanilgan</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
+                <div class="number">{{ stats.recycling_points }}</div>
+                <div class="label">Recycling punktlar</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+                <div class="number">{{ stats.total_users }}</div>
+                <div class="label">Foydalanuvchilar</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yaqin buyumlar -->
+    <div class="section-header">
+        <h3><i class="bi bi-stars"></i> Yaqin atrofdagi buyumlar</h3>
+        <a href="{% url 'items:list' %}" class="btn btn-eco-outline btn-sm">
+            Barchasini ko'rish <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for item in recent_items %}
+            <div class="col-sm-6 col-lg-3">
+                {% include 'items/_card.html' with item=item %}
+            </div>
+        {% empty %}
+            <div class="col-12 text-center text-secondary py-5">
+                <i class="bi bi-inbox display-4 d-block mb-3 opacity-50"></i>
+                Hozircha buyumlar yo'q. Birinchi bo'lib buyum joylashtiring!
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Recycling preview -->
+    {% if recycling_preview %}
+    <div class="mb-2">
+        <div class="section-header">
+            <h3><i class="bi bi-recycle"></i> Recycling Map</h3>
+            <a href="{% url 'recycling:map' %}" class="btn btn-eco-outline btn-sm">
+                Xaritani ochish <i class="bi bi-map"></i>
+            </a>
+        </div>
+        <div class="row g-3">
+            {% for point in recycling_preview %}
+                <div class="col-md-4">
+                    <div class="eco-card eco-card-hover p-3">
+                        <h6 class="fw-bold d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt-fill text-success"></i> {{ point.name }}
+                        </h6>
+                        <p class="text-secondary small mb-1"><i class="bi bi-pin-map me-1"></i>{{ point.address }}</p>
+                        <p class="small mb-0"><i class="bi bi-layers me-1"></i>{{ point.accepted_materials|truncatewords:8 }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

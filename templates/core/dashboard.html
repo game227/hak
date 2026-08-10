@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">📊 Admin Dashboard</h2>
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.total_users }}</div><div class="label">Total Users</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.total_items }}</div><div class="label">Total Items</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.free_items }}</div><div class="label">Free Items</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.exchanged_items }}</div><div class="label">Exchanged</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.donated_items }}</div><div class="label">Donated</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.recycling_points }}</div><div class="label">Recycling Points</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.active_users }}</div><div class="label">Active Users</div></div></div>
+        <div class="col-6 col-md-4 col-lg-3"><div class="stat-card"><div class="number">{{ stats.pending_items }}</div><div class="label">Pending Items</div></div></div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <a href="{% url 'items:moderate' %}" class="btn btn-eco">Moderatsiya</a>
+        <a href="/admin/" class="btn btn-eco-outline">Django Admin</a>
+    </div>
+</div>
+{% endblock %}

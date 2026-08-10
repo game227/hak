@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Bildirishnomalar{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">🔔 Bildirishnomalar</h2>
+    {% for n in notifications %}
+        <div class="eco-card p-3 mb-2 {% if not n.is_read %}border-primary{% endif %}">
+            <div class="d-flex justify-content-between">
+                <strong>{{ n.title }}</strong>
+                <small class="text-secondary">{{ n.created_at|timesince }} oldin</small>
+            </div>
+            <p class="mb-0 small">{{ n.message }}</p>
+            {% if n.link %}<a href="{{ n.link }}" class="small">Ko'rish →</a>{% endif %}
+        </div>
+    {% empty %}
+        <p class="text-secondary">Bildirishnomalar yo'q.</p>
+    {% endfor %}
+</div>
+{% endblock %}

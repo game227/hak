@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyumlar{% endblock %}
+
+{% block content %}
+<div class="container page-section">
+    <div class="section-header">
+        <h3><i class="bi bi-search"></i> Buyumlarni qidirish</h3>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="filter-panel">
+                <h6 class="fw-bold mb-3">Filterlar</h6>
+                <form method="get">
+                    <div class="mb-3">
+                        <label class="form-label small">Qidiruv</label>
+                        <input type="text" name="q" class="form-control" value="{{ filters.q }}" placeholder="Kalit so'z...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Kategoriya</label>
+                        <select name="category" class="form-select">
+                            <option value="">Barchasi</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.slug }}" {% if filters.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Holati</label>
+                        <select name="condition" class="form-select">
+                            <option value="">Barchasi</option>
+                            <option value="new" {% if filters.condition == 'new' %}selected{% endif %}>Yangi</option>
+                            <option value="good" {% if filters.condition == 'good' %}selected{% endif %}>Yaxshi</option>
+                            <option value="average" {% if filters.condition == 'average' %}selected{% endif %}>O'rtacha</option>
+                            <option value="repair" {% if filters.condition == 'repair' %}selected{% endif %}>Ta'mirlash kerak</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Turi</label>
+                        <select name="item_type" class="form-select">
+                            <option value="">Barchasi</option>
+                            <option value="free" {% if filters.item_type == 'free' %}selected{% endif %}>Bepul</option>
+                            <option value="exchange" {% if filters.item_type == 'exchange' %}selected{% endif %}>Almashish</option>
+                            <option value="donation" {% if filters.item_type == 'donation' %}selected{% endif %}>Xayriya</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Joylashuv</label>
+                        <input type="text" name="location" class="form-control" value="{{ filters.location }}" placeholder="Tuman, shahar...">
+                    </div>
+                    <button type="submit" class="btn btn-eco w-100">Qidirish</button>
+                    <a href="{% url 'items:list' %}" class="btn btn-outline-secondary w-100 mt-2">Tozalash</a>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-9">
+            <div class="row g-4">
+                {% for item in items %}
+                    <div class="col-sm-6 col-lg-4">
+                        {% include 'items/_card.html' with item=item %}
+                    </div>
+                {% empty %}
+                    <div class="col-12 text-center text-secondary py-5">
+                        <p class="fs-4">📭</p>
+                        <p>Hech narsa topilmadi. Filterlarni o'zgartiring.</p>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if items.has_other_pages %}
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        {% if items.has_previous %}
+                            <li class="page-item"><a class="page-link" href="?page={{ items.previous_page_number }}&q={{ filters.q }}&category={{ filters.category }}&condition={{ filters.condition }}&item_type={{ filters.item_type }}&location={{ filters.location }}">Oldingi</a></li>
+                        {% endif %}
+                        <li class="page-item active"><span class="page-link">{{ items.number }} / {{ items.paginator.num_pages }}</span></li>
+                        {% if items.has_next %}
+                            <li class="page-item"><a class="page-link" href="?page={{ items.next_page_number }}&q={{ filters.q }}&category={{ filters.category }}&condition={{ filters.condition }}&item_type={{ filters.item_type }}&location={{ filters.location }}">Keyingi</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

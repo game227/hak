@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Almashish{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="eco-card p-4">
+                <h2 class="fw-bold mb-4">Almashish so'rovi</h2>
+                <div class="row text-center mb-4">
+                    <div class="col-5">
+                        <div class="eco-card p-3">
+                            <p class="small text-secondary">Taklif</p>
+                            <p class="fw-bold">{{ exchange.offered_item.title }}</p>
+                            <small>{{ exchange.sender.username }}</small>
+                        </div>
+                    </div>
+                    <div class="col-2 fs-2 d-flex align-items-center justify-content-center">⇄</div>
+                    <div class="col-5">
+                        <div class="eco-card p-3">
+                            <p class="small text-secondary">So'ralgan</p>
+                            <p class="fw-bold">{{ exchange.requested_item.title }}</p>
+                            <small>{{ exchange.receiver.username }}</small>
+                        </div>
+                    </div>
+                </div>
+                <p><strong>Status:</strong> {{ exchange.get_status_display }}</p>
+                {% if exchange.message %}<p>{{ exchange.message }}</p>{% endif %}
+
+                {% if exchange.receiver == user and exchange.status == 'pending' %}
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="{% url 'items:exchange_respond' exchange.pk 'accept' %}" class="btn btn-eco flex-fill">Qabul qilish</a>
+                        <a href="{% url 'items:exchange_respond' exchange.pk 'reject' %}" class="btn btn-outline-danger flex-fill">Rad etish</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

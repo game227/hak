@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Moderatsiya{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Moderatsiya — Kutilayotgan e'lonlar</h2>
+    {% for item in pending_items %}
+        <div class="eco-card p-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <strong>{{ item.title }}</strong> — {{ item.owner.username }}
+                <br><small class="text-secondary">{{ item.category.name }} · {{ item.get_item_type_display }}</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{% url 'items:detail' item.pk %}" class="btn btn-outline-secondary btn-sm">Ko'rish</a>
+                <a href="{% url 'items:moderate_action' item.pk 'approve' %}" class="btn btn-eco btn-sm">Tasdiqlash</a>
+                <a href="{% url 'items:moderate_action' item.pk 'reject' %}" class="btn btn-outline-danger btn-sm">Rad etish</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-secondary">Kutilayotgan e'lonlar yo'q.</p>
+    {% endfor %}
+</div>
+{% endblock %}

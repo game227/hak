@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Ro'yxatdan o'tish{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="eco-card p-4">
+                <h2 class="fw-bold text-center mb-4">Ro'yxatdan o'tish</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+                            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-eco w-100">Ro'yxatdan o'tish</button>
+                </form>
+                <p class="text-center mt-3 small">Hisobingiz bormi? <a href="{% url 'core:login' %}">Kiring</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="eco-card p-4 mb-4">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            {% if profile_user.profile.avatar %}
+                <img src="{{ profile_user.profile.avatar.url }}" class="rounded-circle" width="80" height="80" style="object-fit:cover">
+            {% else %}
+                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center" style="width:80px;height:80px;font-size:2rem">👤</div>
+            {% endif %}
+            <div>
+                <h2 class="fw-bold mb-0">{{ profile_user.get_full_name|default:profile_user.username }}</h2>
+                <p class="text-secondary mb-0">@{{ profile_user.username }} · 📍 {{ profile_user.profile.location|default:"Toshkent" }}</p>
+                {% if profile_user.profile.about %}<p class="mt-2 mb-0">{{ profile_user.profile.about }}</p>{% endif %}
+            </div>
+            {% if user == profile_user %}
+                <a href="{% url 'accounts:profile_edit' %}" class="btn btn-eco-outline btn-sm ms-auto">Profilni tahrirlash</a>
+            {% endif %}
+        </div>
+        <div class="row mt-4 text-center">
+            <div class="col-4"><div class="stat-card py-2"><div class="number">{{ stats.items }}</div><div class="label">Buyumlar</div></div></div>
+            <div class="col-4"><div class="stat-card py-2"><div class="number">{{ stats.exchanges }}</div><div class="label">Almashuvlar</div></div></div>
+            <div class="col-4"><div class="stat-card py-2"><div class="number">{{ stats.donations }}</div><div class="label">Xayriyalar</div></div></div>
+        </div>
+    </div>
+    <h4 class="fw-bold mb-3">Joylashtirilgan buyumlar</h4>
+    <div class="row g-4">
+        {% for item in items %}
+            <div class="col-sm-6 col-lg-3">{% include 'items/_card.html' with item=item %}</div>
+        {% empty %}
+            <p class="text-secondary">Buyumlar yo'q.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

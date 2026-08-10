@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyum joylashtirish{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="eco-card p-4">
+                <h2 class="fw-bold mb-4">+ Buyum berish</h2>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <hr>
+                    <h6 class="fw-bold mb-3">Rasmlar (3 tagacha)</h6>
+                    {{ formset.management_form }}
+                    {% for f in formset %}
+                        <div class="mb-2">{{ f.image }}</div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-eco w-100 mt-3">Joylashtirish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

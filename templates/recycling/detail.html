@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ point.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="eco-card p-4">
+                <h2 class="fw-bold mb-3">♻️ {{ point.name }}</h2>
+                <p><strong>Manzil:</strong> {{ point.address }}</p>
+                <p><strong>Ish vaqti:</strong> {{ point.working_hours|default:"—" }}</p>
+                <p><strong>Telefon:</strong> {{ point.phone|default:"—" }}</p>
+                <p><strong>Qabul qilinadigan materiallar:</strong></p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {% for mat in point.materials_list %}
+                        <span class="badge bg-success">{{ mat }}</span>
+                    {% endfor %}
+                </div>
+                {% if point.description %}<p>{{ point.description }}</p>{% endif %}
+                <a href="{% url 'recycling:map' %}" class="btn btn-eco-outline">← Xaritaga qaytish</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
